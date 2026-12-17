@@ -105,7 +105,6 @@ main{padding:8px 20px 24px}
 .setting{padding:16px 2px;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;align-items:center;width:100%;background:none;text-align:left}
 .toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--toast);color:#fff;padding:11px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:40;white-space:nowrap}
 .toast.show{opacity:1}
-@media(min-width:600px){body{padding:24px 0}.app{border-radius:28px;overflow:hidden;min-height:850px}.nav{bottom:24px;border-radius:0 0 28px 28px}}
 
 /* ===== 디자인 시스템을 그대로 확장한 요소 ===== */
 .icon-btn{background:none;color:var(--primary-dark);width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
@@ -168,3 +167,82 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .account .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 .account .acts a{text-decoration:none}
 .account .gbtn{display:flex;justify-content:center;min-height:44px;margin-top:10px}
+
+/* ===== 반응형: 폴더블 바깥 화면 · 폰 · 펼친 폴더블/태블릿 · PC =====
+   색·모양(디자인 시스템)은 그대로 두고 배치만 화면 크기에 맞춘다 */
+.home-top{display:block}
+.cats,.my-grid,.player-grid{display:block}
+.my-col>.feature:first-child{margin-top:12px}
+
+/* 아주 좁은 화면 (폴더블 접은 바깥 화면 ~360px 이하) */
+@media(max-width:360px){
+  .app>header{padding:calc(18px + env(safe-area-inset-top)) 16px 10px}
+  .app>main{padding:6px 14px 20px}
+  h1{font-size:21px}h2{font-size:17px}h3{font-size:15px}
+  .hero{height:165px;border-radius:20px}.hero-label{left:14px;bottom:13px}.hero-label strong{font-size:16px}
+  .feature{padding:15px}.feature h2{font-size:16px}
+  .tiles{gap:9px}.tile img{height:88px}.tile div{padding:10px}
+  .category img{height:120px}.category .copy{padding:12px}
+  .category .row>button,.primary-btn{padding:10px 14px;font-size:12px}
+  .player-art{height:210px}.controls{gap:18px}
+  .breath-orb{width:176px;height:176px}.breath-orb span{width:122px;height:122px;box-shadow:inset 0 0 0 20px var(--primary)}
+  .themes{grid-template-columns:repeat(3,1fr)}
+  .sound-list{grid-template-columns:1fr}
+  .nav button{min-width:0;font-size:10px}
+  .now{max-width:110px}
+  .toast{white-space:normal;text-align:center;width:max-content;max-width:88vw}
+}
+
+/* 넓은 화면 공통 (펼친 폴더블·태블릿·PC): 폰 모양 틀을 없애고 화면 전체를 쓴다 */
+@media(min-width:600px){
+  .app{width:100%;box-shadow:none}
+  .app>header,.app>main{max-width:860px;margin:0 auto}
+  .app>header{padding-left:28px;padding-right:28px}
+  .app>main{padding:8px 28px 32px}
+  .nav{left:0;right:0;width:100%;justify-content:center;gap:clamp(24px,8vw,72px)}
+  .home-top{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch;margin-top:14px}
+  .home-top .hero{margin:0;height:auto;min-height:230px}
+  .home-top .hero img{position:absolute;inset:0}
+  .home-top .feature{margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .tile img{height:150px}
+  .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start;margin-top:14px}
+  .cats .category{margin:0}
+  .my-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .my-col .my-col-first{margin-top:12px!important}
+  .stats{margin-top:14px}
+  /* 아래에서 올라오던 설정 창 → 화면 가운데 대화상자 */
+  .sheet{top:50%;bottom:auto;width:min(92vw,480px);border-radius:24px;transform:translate(-50%,-44%);opacity:0;transition:transform .25s ease,opacity .25s,visibility .25s;max-height:84vh;padding-bottom:24px}
+  .sheet.open{transform:translate(-50%,-50%);opacity:1}
+  .sheet .grab{display:none}
+}
+/* 플레이어: 그림과 조작을 나란히 (펼친 폴더블 가로·태블릿 이상) */
+@media(min-width:760px){
+  .player-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+  .player-grid .player-art{height:min(56vh,440px);min-height:300px}
+  .player-side .player-title{text-align:left;margin-top:0}
+  .player-side .controls{justify-content:flex-start;margin-left:-4px}
+  .breath-orb{width:250px;height:250px}.breath-orb span{width:172px;height:172px;box-shadow:inset 0 0 0 30px var(--primary)}
+}
+
+/* PC (1024px 이상): 아래 탭 → 왼쪽 메뉴, 내용은 넓게 */
+@media(min-width:1024px){
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto 1fr;padding-bottom:0}
+  .nav{grid-column:1;grid-row:1 / span 2;position:sticky;top:0;align-self:start;height:100vh;width:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:34px 16px;border-top:0;border-right:1px solid var(--line);background:var(--surface)}
+  .nav:before{content:"MOMENT";font-weight:800;letter-spacing:2px;color:var(--primary-dark);font-size:14px;padding:0 14px 26px}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px 14px;border-radius:14px;min-width:0}
+  .nav button.active{background:var(--soft)}
+  .app>header,.app>main{grid-column:2;max-width:1120px;width:100%}
+  .app>header{padding:36px 44px 16px}
+  .app>header .brand{display:none}
+  .app>main{padding:8px 44px 56px}
+  h1{font-size:28px}
+  .home-top .hero{min-height:280px}
+  .home-top .feature{padding:28px}
+  .home-top .feature h2{font-size:24px}
+  .tile img{height:180px}
+  .cats{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .category img{height:180px}
+  .my-grid{gap:40px}
+  .toast{bottom:32px;left:calc(50% + 116px)}
+}

@@ -91,3 +91,31 @@ audio.built{width:100%;margin-top:10px}
 .warn.box{background:#fbf3e6;border-radius:12px;padding:10px 12px;margin:6px 0 10px;line-height:1.55}
 audio.built.old{opacity:.55}
 .preview .heard{margin-top:8px;line-height:1.6}.preview .heard b{display:block;color:var(--ink,inherit)}
+
+/* ===== 반응형 (폴더블 바깥 화면 · 펼친 화면 · PC) ===== */
+.admin-cats,.ed-cols{display:block}
+@media(max-width:360px){
+  .admin{padding:calc(16px + env(safe-area-inset-top)) 14px 110px}
+  .admin-head{flex-wrap:wrap;align-items:flex-start}
+  .admin h1{font-size:20px}
+  .admin .brand{letter-spacing:1px;font-size:11px}
+  .admin-head .row-btns{justify-content:flex-start}
+  .admin .pill,.admin .primary-btn,.danger{padding:9px 12px;font-size:11px}
+  .card{padding:14px}
+  .progress-card>.row,.list-top{flex-wrap:wrap}
+  .progress-card .row-btns,.list-top .row-btns{justify-content:flex-start}
+  .voices{grid-template-columns:1fr}
+  .field.script{min-height:240px;font-size:13px}
+  .actions{gap:6px}
+}
+@media(min-width:760px){
+  .admin-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start;margin-top:10px}
+  .admin-cats .admin-cat{margin:0}
+}
+@media(min-width:1024px){
+  .admin{width:min(100%,1240px);padding:32px 40px 120px}
+  .admin-cats{grid-template-columns:repeat(3,1fr)}
+  .ed-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+  .ed-col>.card:last-child{margin-bottom:0}
+  .field.script{min-height:48vh}
+}

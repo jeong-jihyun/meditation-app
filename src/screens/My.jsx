@@ -70,6 +70,8 @@ export default function My() {
   return (
     <>
       <h2>나의 명상 기록</h2><p>조금씩 쌓아가는 나만의 평온한 시간</p>
+      <div className="my-grid">
+      <div className="my-col">
       <div className="feature" style={{ background: "var(--card-soft)", color: "var(--text)" }}>
         <small style={{ color: "var(--primary-dark)" }}>누적 명상 시간</small>
         <h2 style={{ color: "var(--text)", fontSize: 30 }}>{h ? `${h}시간 ${m}분` : `${m}분`}</h2>
@@ -91,7 +93,9 @@ export default function My() {
         ))}
       </div>
 
-      <h3 style={{ margin: "26px 0 0" }}>테마</h3><p>배치는 그대로, 앱의 색만 바뀌어요.</p>
+      </div>
+      <div className="my-col">
+      <h3 className="my-col-first" style={{ margin: "26px 0 0" }}>테마</h3><p>배치는 그대로, 앱의 색만 바뀌어요.</p>
       <div className="themes">
         {THEMES.map((t) => (
           <button key={t.id} className={"theme-opt" + (t.id === s.theme ? " on" : "")} data-id={t.id} onClick={() => pickTheme(t)}>
@@ -107,6 +111,8 @@ export default function My() {
         <button className="setting" onClick={() => toggle("awake")}>재생 중 화면 켜두기<Toggle on={s.awake} /></button>
         <button className="setting" onClick={() => toggle("dim")}>재생 중 화면 어둡게 (잠들기)<Toggle on={s.dim} /></button>
         <button className="setting" onClick={reset}>명상 기록 지우기<span style={{ color: "var(--muted)" }}>›</span></button>
+      </div>
+      </div>
       </div>
     </>
   );

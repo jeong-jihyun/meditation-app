@@ -29,7 +29,9 @@ export default function Player() {
         <p>{t ? c.name : "음성 명상"}</p>
         <button className="icon-btn" onClick={() => openSheet("soundSheet")} aria-label="소리 설정"><MoreIcon /></button>
       </div>
+      <div className="player-grid">
       <img className="player-art" src={c.img} alt={c.alt} />
+      <div className="player-side">
       <div className="player-title">
         <h2>{t ? t.title : "명상을 골라 주세요"}</h2>
         <p>{t ? t.desc : "탐색 탭에서 듣고 싶은 명상을 골라 주세요."}</p>
@@ -53,6 +55,8 @@ export default function Player() {
         목소리: {t?.voiceName ? `성우 ${t.voiceName} · ` : ""}Microsoft 음성 합성 · {bgc}
         <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
       </p>
+      </div>
+      </div>
     </>
   );
 }

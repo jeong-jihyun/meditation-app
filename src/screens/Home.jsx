@@ -14,6 +14,7 @@ export default function Home() {
   return (
     <>
       <h2>잠시 멈춰도 괜찮아요.</h2><p>지금 이 순간, 나에게 집중해 보세요.</p>
+      <div className="home-top">
       <div className="hero" onClick={() => t && pickTrack(t.id, false)}>
         <img src={c.img} alt={c.alt} />
         <div className="hero-label">
@@ -26,6 +27,7 @@ export default function Home() {
         <h2>{t ? t.desc : "목소리로 안내하는 명상"}</h2>
         <small>{t ? `${mins(t.duration)} · ${c.name}` : "준비 중"}</small><br />
         <button className="pill" onClick={() => (t ? pickTrack(t.id, true) : toast("음성을 준비하고 있어요. 잠시 뒤 다시 열어 주세요"))}>명상 시작 →</button>
+      </div>
       </div>
       <div className="section-head">
         <h2>당신을 위한 명상</h2>

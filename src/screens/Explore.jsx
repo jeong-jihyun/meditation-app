@@ -10,6 +10,7 @@ export default function Explore() {
   return (
     <>
       <h2>어떤 시간을 보내고 싶나요?</h2><p>목소리를 따라 천천히 들어 보세요.</p>
+      <div className="cats">
       {CATS.map((c) => {
         const list = p.tracks.filter((t) => t.category === c.id);
         const first = list[0];
@@ -46,6 +47,7 @@ export default function Explore() {
           </article>
         );
       })}
+      </div>
     </>
   );
 }

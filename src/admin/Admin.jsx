@@ -205,6 +205,7 @@ function List({ data, busy, onOpen, onReload }) {
           <button className="primary-btn" onClick={() => onOpen(null)}>+ 새 명상</button>
         </div>
       </div>
+      <div className="admin-cats">
       {CATS.map((c) => (
         <section className="category admin-cat" key={c.id}>
           <div className="copy">
@@ -225,6 +226,7 @@ function List({ data, busy, onOpen, onReload }) {
           </div>
         </section>
       ))}
+      </div>
     </>
   );
 }
@@ -320,6 +322,8 @@ function Editor({ init, data, busy, onSave, onDelete }) {
     <div className="editor">
       <audio ref={sampleRef} onEnded={() => setPlaying(null)} />
 
+      <div className="ed-cols">
+      <div className="ed-col">
       <section className="card">
         <h2>기본 정보</h2>
         <label className="lbl">제목<input className="field" value={f.title} onChange={set("title")} maxLength={60} placeholder="예: 빗소리와 함께 잠드는 호흡" /></label>
@@ -358,6 +362,8 @@ function Editor({ init, data, busy, onSave, onDelete }) {
         <Slider label="문장 사이 쉼" value={f.gap} min={0.4} max={3} step={0.1} onChange={set("gap")} left="짧게" right="길게" show={(v) => v.toFixed(1) + "초"} />
       </section>
 
+      </div>
+      <div className="ed-col">
       <section className="card">
         <div className="row"><h2>대본</h2><em className="est">예상 {mins(est)}</em></div>
         <div className="chips small tools">
@@ -400,6 +406,8 @@ function Editor({ init, data, busy, onSave, onDelete }) {
         </section>
       )}
 
+      </div>
+      </div>
       <div className="actions">
         {missing && <p className="warn">{missing}을(를) 넣어 주세요.</p>}
         <button className="pill" disabled={busy || !!missing} onClick={() => onSave(f, "draft")}>{busy ? "저장 중…" : "초안 저장 (앱에 안 보임)"}</button>
