@@ -112,15 +112,16 @@ async def tts(text, v, wav):
         sh("ffmpeg", "-y", "-f", "lavfi", "-i", f"sine=frequency=440:duration={secs}", "-ar", str(SR), "-ac", "1", wav)
         return
     import edge_tts
-    for attempt in range(4):
+    waits = [3, 8, 15, 30, 60]  # 음성 서비스가 잠깐 막을 때를 대비해 점점 길게 기다렸다 다시
+    for attempt in range(len(waits) + 1):
         try:
             await edge_tts.Communicate(text, v["engine"], rate=v["rate"], pitch=v["pitch"]).save(mp3)
             break
         except Exception as e:  # 일시적인 네트워크 오류 대비
-            if attempt == 3:
+            if attempt == len(waits):
                 raise
             print("  다시 시도:", e)
-            await asyncio.sleep(2 + attempt * 2)
+            await asyncio.sleep(waits[attempt])
     sh("ffmpeg", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", wav)
 
 
@@ -209,7 +210,7 @@ async def main():
     os.makedirs(OUT, exist_ok=True)
     await make_samples()
     old = {**load(DRAFTS), **load(MANIFEST)}
-    published, drafts, used, broken = [], [], set(), []
+    published, drafts, used, broken, failed = [], [], set(), [], []
     for name in sorted(os.listdir(SCRIPTS)):
         if not name.endswith(".txt"):
             continue
@@ -233,8 +234,15 @@ async def main():
             seconds = prev["duration"]
         else:
             print("만드는 중:", tid, meta.get("title", ""), f"({v['name']}, 톤 {v['pitch']}, 속도 {v['rate']})")
-            seconds = round(await build(items, v, meta["_gap"], dst), 1)
-            print(f"  완료 {seconds/60:.1f}분")
+            try:
+                seconds = round(await build(items, v, meta["_gap"], dst), 1)
+                print(f"  완료 {seconds/60:.1f}분")
+            except Exception as e:  # 한 편이 실패해도 나머지는 저장 (실패한 편은 다음에 다시 만든다)
+                print("  실패 — 다음 번에 다시 만들어요:", e)
+                failed.append(tid)
+                if prev and os.path.exists(dst):  # 예전 소리가 있으면 그대로 둔다
+                    (drafts if tid in load(DRAFTS) else published).append(prev)
+                continue
         status = "draft" if meta.get("status", "published").strip() == "draft" else "published"
         track = {"id": tid, "category": meta.get("category", "breath"), "title": meta.get("title", tid),
                  "desc": meta.get("desc", ""), "file": file, "duration": seconds,
@@ -243,15 +251,17 @@ async def main():
         (drafts if status == "draft" else published).append(track)
     # 지운 대본의 음성 파일도 지운다
     # (형식이 틀린 대본이 있으면 그 대본의 음성이 지워지지 않도록 이번에는 지우지 않는다)
-    if broken:
-        print("형식이 틀린 대본이 있어 음성 파일 정리는 건너뜀:", ", ".join(broken))
-    for name in ([] if broken else os.listdir(OUT)):
+    if broken or failed:
+        print("형식 오류·실패한 대본이 있어 음성 파일 정리는 건너뜀:", ", ".join(broken + failed))
+    for name in ([] if broken or failed else os.listdir(OUT)):
         if name.endswith(".mp3") and name not in used:
             os.remove(os.path.join(OUT, name))
             print("지움:", name)
     save(MANIFEST, published)
     save(DRAFTS, drafts)
     print(f"manifest.json 공개 {len(published)}개 · drafts.json 초안 {len(drafts)}개 저장")
+    if failed:
+        print("::warning::음성을 만들지 못한 대본:", ", ".join(failed), "— 다음 실행 때 다시 만들어요")
 
 
 asyncio.run(main())

@@ -331,7 +331,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .home-grid .hero{margin:0;height:auto;min-height:200px}
   .home-grid .hero img{position:absolute;inset:0}
   .sleep-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  .sounds-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .sounds-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
   .course-hero{height:240px}
   .days{display:grid;grid-template-columns:1fr 1fr}
   .rec-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}

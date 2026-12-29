@@ -6,7 +6,6 @@ import { addMood } from "../lib/records.js";
 import { catOf, MOODS } from "../data.js";
 
 const SHORTS = [["short-1min", "1분", "숨 고르기"], ["short-3min", "3분", "일하다 쉬기"], ["short-stretch", "5분", "목·어깨 풀기"]];
-const SLEEP_IDS = ["sleep-hanok", "sleep-train", "sleep-lighthouse", "sleep-cabin", "sleep-garden"];
 
 export default function Home() {
   const { tracks } = useStore(player);
@@ -15,7 +14,8 @@ export default function Home() {
   const t = todayPick(tracks);
   const c = catOf(t);
   const byId = (id) => tracks.find((x) => x.id === id);
-  const story = byId(SLEEP_IDS[new Date().getDate() % SLEEP_IDS.length]) || tracks.find((x) => x.category === "sleep");
+  const stories = tracks.filter((x) => x.category === "sleep");
+  const story = stories[new Date().getDate() % (stories.length || 1)];
   const nextTitle = cs.finished ? "코스를 모두 마쳤어요" : `${cs.next.i + 1}일째 · ${cs.next.title}`;
   const nextNote = cs.finished ? "다른 코스도 시작해 보세요" : cs.next.state === "tomorrow" ? `${cs.doneCount} / ${cs.total}일 완료 · 다음 날은 내일 열려요` : `${cs.doneCount} / ${cs.total}일 완료 · 오늘 들을 차례`;
 

@@ -46,10 +46,25 @@ export const BG = {
     src: WM + "f/fe/Nature_sounds_ambience_in_a_Dordogne_pond.ogg/Nature_sounds_ambience_in_a_Dordogne_pond.ogg.mp3",
     icon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   },
+  thunder: {
+    label: "먼 천둥과 숲속 비", short: "천둥비", credit: "kvgarlic (CC0)",
+    src: WM + "b/b6/Light_Rain_Distant_Thunder_July_5th_2016.wav/Light_Rain_Distant_Thunder_July_5th_2016.wav.mp3",
+    icon: '<path d="M7 14a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17 14"/><path d="M12.5 12l-2 3.5h3l-2 3.5"/>',
+  },
+  bell: {
+    label: "산사의 범종", short: "범종", credit: "Jnn (CC BY 2.1 JP)",
+    src: WM + "3/33/Bonsyou5599.ogg/Bonsyou5599.ogg.mp3",
+    icon: '<path d="M12 3v2M7 17V11a5 5 0 0 1 10 0v6"/><path d="M5 17h14M10.5 20h3"/>',
+  },
+  waterfall: {
+    label: "계곡 폭포", short: "폭포", credit: "Benzband (CC BY-SA 3.0)",
+    src: WM + "5/5d/Water_fall.ogg/Water_fall.ogg.mp3",
+    icon: '<path d="M6 4v9M10 4v12M14 4v9M18 4v12"/><path d="M4 19c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1 4 0"/>',
+  },
 };
-export const BG_ORDER = ["none", "forest", "rain", "ocean", "bowl", "fire", "stream", "wind", "crickets"];
+export const BG_ORDER = ["none", "forest", "rain", "ocean", "bowl", "fire", "stream", "wind", "crickets", "thunder", "bell", "waterfall"];
 // 소리 탭에 보이는 자연 소리 (모두 실제 녹음, Wikimedia Commons)
-export const SOUND_ORDER = ["rain", "forest", "ocean", "bowl", "fire", "stream", "wind", "crickets"];
+export const SOUND_ORDER = ["rain", "forest", "ocean", "bowl", "fire", "stream", "wind", "crickets", "thunder", "bell", "waterfall"];
 export const SOUND_TIMERS = [15, 30, 60, -1];
 
 export const CATS = [
