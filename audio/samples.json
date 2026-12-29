@@ -18,5 +18,9 @@
   "dohyun": {
     "file": "samples/dohyun.mp3",
     "hash": "d96d1fcdcbb9"
+  },
+  "daon": {
+    "file": "samples/daon.mp3",
+    "hash": "61263bd78ad9"
   }
 }
