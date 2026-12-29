@@ -6,6 +6,7 @@
     { "id": "haneul", "name": "하늘", "gender": "female", "desc": "맑고 부드러운 여성", "engine": "ko-KR-SunHiNeural", "pitch": 6, "rate": 4 },
     { "id": "minjun", "name": "민준", "gender": "male", "desc": "편안하고 다정한 남성", "engine": "ko-KR-InJoonNeural", "pitch": 0, "rate": 0 },
     { "id": "jihu", "name": "지후", "gender": "male", "desc": "자연스럽고 또렷한 남성", "engine": "ko-KR-HyunsuMultilingualNeural", "pitch": 0, "rate": 0 },
-    { "id": "dohyun", "name": "도현", "gender": "male", "desc": "낮고 깊은 남성", "engine": "ko-KR-InJoonNeural", "pitch": -8, "rate": -6 }
+    { "id": "dohyun", "name": "도현", "gender": "male", "desc": "낮고 깊은 남성", "engine": "ko-KR-InJoonNeural", "pitch": -8, "rate": -6 },
+    { "id": "daon", "name": "다온", "gender": "female", "desc": "낮고 느린 여성", "engine": "ko-KR-SunHiNeural", "pitch": -8, "rate": -8 }
   ]
 }

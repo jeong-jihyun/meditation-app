@@ -25,7 +25,7 @@ export function Header() {
 
 const TABS = [["home", "홈"], ["explore", "탐색"], ["sleep", "수면"], ["sounds", "소리"], ["mypage", "MY"]];
 // 탭이 없는 화면은 어느 탭에 속하는지
-const PARENT = { player: "explore", breathing: "explore", mood: "home", course: "home" };
+const PARENT = { player: "explore", breathing: "explore", mood: "home", course: "home", voice: "explore", voiceFind: "explore" };
 export function Nav() {
   const { screen } = useStore(ui);
   return (

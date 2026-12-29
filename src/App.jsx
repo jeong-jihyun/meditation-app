@@ -15,8 +15,10 @@ import Mood from "./screens/Mood.jsx";
 import Course from "./screens/Course.jsx";
 import Sleep from "./screens/Sleep.jsx";
 import Sounds from "./screens/Sounds.jsx";
+import Voice from "./screens/Voice.jsx";
+import VoiceFind from "./screens/VoiceFind.jsx";
 
-const SCREENS = [["home", Home], ["explore", Explore], ["sleep", Sleep], ["sounds", Sounds], ["player", Player], ["breathing", Breathing], ["mood", Mood], ["course", Course], ["mypage", My]];
+const SCREENS = [["home", Home], ["explore", Explore], ["sleep", Sleep], ["sounds", Sounds], ["player", Player], ["breathing", Breathing], ["mood", Mood], ["course", Course], ["mypage", My], ["voice", Voice], ["voiceFind", VoiceFind]];
 
 export default function App() {
   const { screen } = useStore(ui);

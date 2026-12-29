@@ -1,11 +1,13 @@
 import { useStore, fmt } from "../lib/store.js";
 import { player, togglePlay, seekBy, seekTo } from "../lib/player.js";
-import { goBack, openSheet } from "../lib/ui.js";
+import { goBack, openSheet, openScreen } from "../lib/ui.js";
 import { BG } from "../data.js";
+import { voicePref, voiceById, pitchLabel, rateLabel } from "../lib/voice.js";
 import { BackIcon, MoreIcon, Back15, Fwd15, PlayIcon, PauseIcon } from "../components/Icons.jsx";
 
 export default function Player() {
   const p = useStore(player);
+  const vp = useStore(voicePref);
   const { track: t, cat: c } = p;
   const d = p.dur || t?.duration || 0;
 
@@ -36,7 +38,8 @@ export default function Player() {
         <h2>{t ? t.title : "명상을 골라 주세요"}</h2>
         <p>{t ? t.desc : "탐색 탭에서 듣고 싶은 명상을 골라 주세요."}</p>
       </div>
-      <div className="row"><small>{now}</small><small>{end}</small></div>
+      <VoiceCard t={t} vp={vp} live={p.live} />
+      <div className="row"><small>{p.preparing ? "목소리 준비 중…" : now}</small><small>{end}</small></div>
       <div className="progress" onClick={onProgress}><span style={{ width: width + "%" }} /></div>
       <div className="controls">
         <button onClick={() => seekBy(-15)} aria-label="15초 뒤로"><Back15 /><em>15</em></button>
@@ -52,11 +55,25 @@ export default function Player() {
         <button className="primary-btn" id="soundBtn" onClick={() => openSheet("soundSheet")}>배경음 · {BG[p.bg].short}</button>
       </div>
       <p className="credit" style={{ marginTop: 20 }}>
-        목소리: {t?.voiceName ? `성우 ${t.voiceName} · ` : ""}Microsoft 음성 합성 · {bgc}
+        목소리: Microsoft 음성 합성 · {bgc}
         <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
       </p>
       </div>
       </div>
     </>
+  );
+}
+
+// 지금 듣는 목소리 카드 → 누르면 목소리 설정
+function VoiceCard({ t, vp, live }) {
+  const id = live?.id || vp.id || t?.voiceId;
+  const v = voiceById(id);
+  const name = v?.name || t?.voiceName || "기본";
+  return (
+    <button className="voice-card" onClick={() => openScreen("voice")}>
+      <span className="vf-av" style={v ? { background: v.tint, color: v.ink } : null}>{name[0]}</span>
+      <span className="t"><b>목소리 · {name}</b><small>높낮이 {pitchLabel(vp.pitch)} · 속도 {rateLabel(vp.rate)}</small></span>
+      <span className="go-txt">바꾸기</span>
+    </button>
   );
 }
