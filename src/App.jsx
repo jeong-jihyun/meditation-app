@@ -11,15 +11,19 @@ import Explore from "./screens/Explore.jsx";
 import Player from "./screens/Player.jsx";
 import Breathing from "./screens/Breathing.jsx";
 import My from "./screens/My.jsx";
+import Mood from "./screens/Mood.jsx";
+import Course from "./screens/Course.jsx";
+import Sleep from "./screens/Sleep.jsx";
+import Sounds from "./screens/Sounds.jsx";
 
-const SCREENS = [["home", Home], ["explore", Explore], ["player", Player], ["breathing", Breathing], ["mypage", My]];
+const SCREENS = [["home", Home], ["explore", Explore], ["sleep", Sleep], ["sounds", Sounds], ["player", Player], ["breathing", Breathing], ["mood", Mood], ["course", Course], ["mypage", My]];
 
 export default function App() {
   const { screen } = useStore(ui);
 
   useEffect(() => {
     applyTheme();
-    const themeTimer = setInterval(applyTheme, 60000); // 밤 9시·아침 6시 자동 전환
+    const themeTimer = setInterval(() => { if (ui.get().screen !== "sleep") applyTheme(); }, 60000); // 밤 9시·아침 6시 자동 전환
     loadTracks().then(prepareDefault);
     // 재생 중 화면을 만지면 '어둡게' 시간을 다시 센다
     const onTouch = () => { if (player.get().playing && !ui.get().dimOn) armDim(); };
@@ -27,7 +31,12 @@ export default function App() {
     return () => { clearInterval(themeTimer); document.removeEventListener("pointerdown", onTouch); };
   }, []);
 
-  useEffect(() => { if (screen === "mypage") flushLog(); }, [screen]);
+  useEffect(() => {
+    if (screen === "mypage") flushLog();
+    // 수면 탭은 늘 밤 테마로 (다른 탭으로 가면 원래 테마)
+    if (screen === "sleep") { document.body.dataset.theme = "night"; document.getElementById("metaTheme")?.setAttribute("content", "#141917"); }
+    else applyTheme();
+  }, [screen]);
 
   return (
     <div className="app">

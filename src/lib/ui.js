@@ -2,12 +2,14 @@
 import { createStore } from "./store.js";
 import { settings } from "./settings.js";
 
-export const ui = createStore({ screen: "home", sheet: null, toast: "", toastId: 0, dimOn: false });
+export const ui = createStore({ screen: "home", prev: "home", sheet: null, toast: "", toastId: 0, dimOn: false, mood: null, courseId: null });
 
-export function openScreen(screen) {
-  ui.set({ screen });
+export function openScreen(screen, extra) {
+  const cur = ui.get().screen;
+  ui.set({ ...(extra || {}), screen, prev: cur === screen ? ui.get().prev : cur });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+export const goBack = () => openScreen(ui.get().prev && ui.get().prev !== ui.get().screen ? ui.get().prev : "home");
 export const openSheet = (sheet) => ui.set({ sheet });
 export const closeSheet = () => ui.set({ sheet: null });
 

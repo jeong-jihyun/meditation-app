@@ -23,13 +23,15 @@ export function Header() {
   );
 }
 
-const TABS = [["home", "홈"], ["explore", "탐색"], ["player", "명상"], ["mypage", "MY"]];
+const TABS = [["home", "홈"], ["explore", "탐색"], ["sleep", "수면"], ["sounds", "소리"], ["mypage", "MY"]];
+// 탭이 없는 화면은 어느 탭에 속하는지
+const PARENT = { player: "explore", breathing: "explore", mood: "home", course: "home" };
 export function Nav() {
   const { screen } = useStore(ui);
   return (
     <nav className="nav">
       {TABS.map(([id, label]) => (
-        <button key={id} data-screen={id} className={screen === id || (screen === "breathing" && id === "player") ? "active" : ""}
+        <button key={id} data-screen={id} className={screen === id || PARENT[screen] === id ? "active" : ""}
           onClick={() => openScreen(id)}>
           {NavIcons[id]}{label}
         </button>

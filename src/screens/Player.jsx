@@ -1,6 +1,6 @@
 import { useStore, fmt } from "../lib/store.js";
 import { player, togglePlay, seekBy, seekTo } from "../lib/player.js";
-import { openScreen, openSheet } from "../lib/ui.js";
+import { goBack, openSheet } from "../lib/ui.js";
 import { BG } from "../data.js";
 import { BackIcon, MoreIcon, Back15, Fwd15, PlayIcon, PauseIcon } from "../components/Icons.jsx";
 
@@ -25,7 +25,7 @@ export default function Player() {
   return (
     <>
       <div className="row" style={{ margin: "4px 0 16px" }}>
-        <button className="icon-btn" onClick={() => openScreen("explore")} aria-label="뒤로"><BackIcon /></button>
+        <button className="icon-btn" onClick={goBack} aria-label="뒤로"><BackIcon /></button>
         <p>{t ? c.name : "음성 명상"}</p>
         <button className="icon-btn" onClick={() => openSheet("soundSheet")} aria-label="소리 설정"><MoreIcon /></button>
       </div>

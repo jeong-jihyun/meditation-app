@@ -1,7 +1,7 @@
 // 관리자 화면 (/admin): 대본을 넣고 성우·톤·속도를 골라 명상 콘텐츠를 올린다.
 // 저장 → GitHub 저장소에 대본 저장 → GitHub Actions가 목소리 MP3 생성 → 앱에 반영
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CATS } from "../data.js";
+import { ALL_CATS as CATS } from "../data.js";
 import { mins, useStore } from "../lib/store.js";
 import { auth, isAdmin, adminApi, adminAudio, renderGoogleButton, logout } from "../lib/auth.js";
 import { applyTheme } from "../lib/settings.js";

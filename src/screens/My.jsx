@@ -4,7 +4,7 @@ import { records, stats, resetLog, dayKey } from "../lib/records.js";
 import { settings, toggleSetting, chooseTheme, isNightHour } from "../lib/settings.js";
 import { player, keepAwake, releaseAwake } from "../lib/player.js";
 import { toast, armDim, clearDim } from "../lib/ui.js";
-import { THEMES } from "../data.js";
+import { THEMES, MOODS } from "../data.js";
 import { auth, checkLogin, renderGoogleButton, logout } from "../lib/auth.js";
 
 // 계정: 로그인은 선택. 관리자 계정이면 콘텐츠 관리로 갈 수 있다
@@ -43,7 +43,7 @@ function Account() {
 const Toggle = ({ on }) => <span className={"toggle" + (on ? " on" : "")} />;
 
 export default function My() {
-  const { log } = useStore(records);
+  const { log, moods } = useStore(records);
   const s = useStore(settings);
   const { days, total, streak, week } = stats(log);
   const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60);
@@ -92,6 +92,14 @@ export default function My() {
           </div>
         ))}
       </div>
+      <h3 style={{ margin: "22px 0 10px" }}>최근 마음</h3>
+      {moods.length ? (
+        <div className="mood-log">
+          {moods.slice(0, 7).map((x) => (
+            <span key={x.t}><small>{x.d.slice(5).replace("-", ".")}</small>{MOODS.find((m) => m.id === x.m)?.label || ""}</span>
+          ))}
+        </div>
+      ) : <p>홈에서 지금 마음을 고르면 여기에 남아요.</p>}
 
       </div>
       <div className="my-col">

@@ -8,7 +8,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const REPO = process.env.GITHUB_REPO || "jeong-jihyun/meditation-app";
 export const BRANCH = "main";
-export const CATEGORIES = ["breath", "stress", "words"];
+export const CATEGORIES = ["breath", "stress", "words", "sleep", "short", "course"];
 export const ADMINS = (process.env.ADMIN_EMAILS || "mujuk73@gmail.com").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
 const SESSION_DAYS = 7;
 
